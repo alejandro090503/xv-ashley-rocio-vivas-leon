@@ -508,6 +508,20 @@ button{font-family:inherit;}
   clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(0 0 6px rgba(116,167,255,.8));}
 .close-motto{position:relative;margin-top:6px;font-family:var(--caps);font-weight:600;font-size:16px;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#E6ECF5;text-shadow:0 2px 12px rgba(0,0,0,.6);}
 
+/* ── MI SESIÓN DE XV ── */
+#sesion{overflow:hidden;}
+.ses-list{display:grid;gap:34px;max-width:400px;margin:6px auto 0;}
+.ses-card{margin:0;position:relative;}
+.ses-mask{position:relative;overflow:hidden;border-radius:22px;border:2px solid rgba(192,192,192,.9);box-shadow:0 22px 50px -18px rgba(20,36,90,.4),0 0 0 6px rgba(255,255,255,.55);background:var(--surface);}
+.ses-card:nth-child(even) .ses-mask{transform:rotate(.8deg);}
+.ses-card:nth-child(odd) .ses-mask{transform:rotate(-.8deg);}
+.ses-mask img{display:block;width:100%;height:auto;transform-origin:50% 50%;}
+.ses-tall .ses-mask{aspect-ratio:3/4;}
+.ses-tall .ses-mask img{height:100%;object-fit:cover;}
+.ses-mask::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:sesSheen 7s ease-in-out infinite;}
+.ses-card:nth-child(2) .ses-mask::after{animation-delay:-2.3s;}.ses-card:nth-child(3) .ses-mask::after{animation-delay:-4.6s;}
+@keyframes sesSheen{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important;}
   .foil-text,.foil-dark{animation:none!important;background-position:50% 0!important;}
@@ -749,6 +763,19 @@ button{font-family:inherit;}
   <img alt="">
 </div>
 
+  <!-- MI SESIÓN DE XV -->
+  <section id="sesion" class="sec-light" data-nav="Mi XV">
+    <div class="ink-bg vflip" aria-hidden="true"><i style="background-image:url(ink/ink-top.webp)"></i></div>
+    <div class="eyebrow">Mi vestido</div>
+    <h2 class="sec-title split-title"><span class="w foil-text fix-script">Mi</span> <span class="w foil-text fix-script d2">sesión</span> <span class="w foil-text fix-script d3">de</span> <span class="w foil-text fix-script d1">XV</span></h2>
+    <div class="star-div"><i></i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg><i class="r"></i></div>
+    <div class="ses-list">
+      <figure class="ses-card ses-tall"><div class="ses-mask"><img src="sesion-1.jpg" alt="Ashley en su sesión de XV, sentada junto a una carreta con su vestido azul cielo" width="1024" height="1536" decoding="async"></div></figure>
+      <figure class="ses-card ses-wide"><div class="ses-mask"><img src="sesion-2.jpg" alt="Ashley con su vestido azul cielo de cola larga sobre el pasto al atardecer" width="1290" height="834" decoding="async"></div></figure>
+      <figure class="ses-card ses-tall"><div class="ses-mask"><img src="sesion-3.jpg" alt="Retrato de Ashley con su corona y su ramo de rosas azules" width="1200" height="1600" decoding="async"></div></figure>
+    </div>
+  </section>
+
   <!-- ÁLBUM -->
   <section id="album" class="sec-dark on-dark" data-nav="Álbum" data-top="#F2F6FF" data-bot="#F2F6FF">
     <div class="album-paint" aria-hidden="true"></div>
@@ -885,7 +912,7 @@ function launch(){
   initReveals();
   initItinerary();
   initCards();
-  ['initDressCode','initSobres','initGaleria','initRSVP'].forEach(function(f){if(typeof window[f]==='function'){try{window[f]();}catch(e){console.error(f,e);}}});
+  ['initDressCode','initSobres','initGaleria','initRSVP','initSesion'].forEach(function(f){if(typeof window[f]==='function'){try{window[f]();}catch(e){console.error(f,e);}}});
   setTimeout(function(){ScrollTrigger.refresh();},400);
 }
 
@@ -1494,6 +1521,23 @@ function confetti(){
   window.initRSVP = initRSVP;
 })();
 
+</script>
+<script>
+/* ── MI SESIÓN DE XV: las fotos se revelan con máscara y parallax suave ── */
+window.initSesion = function(){
+  if (window.initSesion.done) return; window.initSesion.done = true;
+  if (typeof gsap === 'undefined') return;
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.ses-card').forEach(function(c, i){
+    var mask = c.querySelector('.ses-mask'), img = c.querySelector('img');
+    if (RM){ gsap.fromTo(mask, {opacity:0}, {opacity:1, duration:.4, scrollTrigger:{trigger:c, start:'top 90%'}}); return; }
+    gsap.fromTo(mask, {clipPath:'inset(14% 10% 14% 10% round 22px)', opacity:.2, y:40},
+      {clipPath:'inset(0% 0% 0% 0% round 22px)', opacity:1, y:0, duration:1.3, ease:'power3.out', immediateRender:false,
+       scrollTrigger:{trigger:c, start:'top 88%'}, onComplete:function(){ mask.style.clipPath = 'none'; }});
+    gsap.fromTo(img, {scale:1.18, yPercent:-4}, {scale:1.02, yPercent:4, ease:'none', immediateRender:false,
+      scrollTrigger:{trigger:c, start:'top bottom', end:'bottom top', scrub:true}});
+  });
+};
 </script>
 <script>
 /* ELYSIUM AUDIO v2 — el primer gesto arranca la canción; si el archivo falla se reintenta la misma canción. */
