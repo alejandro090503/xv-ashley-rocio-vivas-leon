@@ -526,6 +526,46 @@ button{font-family:inherit;}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important;}
   .foil-text,.foil-dark{animation:none!important;background-position:50% 0!important;}
 }
+
+/* ── Celestial: mensaje + códigos QR de acceso ── */
+.cel-msg{margin:16px 0 4px;text-align:left}
+.cel-msg label{display:block;font-family:var(--sans);font-weight:600;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-bottom:8px}
+.cel-msg label small{letter-spacing:.04em;text-transform:none;font-weight:500;opacity:.8}
+.cel-msg textarea{width:100%;min-height:92px;resize:vertical;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(74,123,183,.55);background:#fff;color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.45;outline:none;box-sizing:border-box}
+.cel-msg textarea::placeholder{color:rgba(20,36,90,.45)}
+.mqr{margin:22px auto 0;max-width:400px;text-align:center}
+.mqr-title{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--ink);margin:0 0 4px}
+.mqr-hint{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.5;color:var(--ink-soft);margin:0 auto 14px;max-width:320px}
+.mqr-carousel{position:relative;max-width:340px;margin:0 auto}
+.mqr-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 11%}
+.mqr-track::-webkit-scrollbar{display:none}
+.mqr-card{flex:0 0 78%;scroll-snap-align:center;background:#fff;border:1.5px solid rgba(30,58,138,.25);border-radius:14px;padding:16px 12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18);transform:scale(.92);opacity:.55;transition:transform .35s,opacity .35s;box-sizing:border-box}
+.mqr-card.is-active{transform:none;opacity:1}
+.mqr-img{display:block;width:150px;height:150px;margin:0 auto;border-radius:6px}
+.mqr-name{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;color:#1d1d1d;margin:10px 0 0;overflow-wrap:anywhere}
+.mqr-mesa{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1E3A8A;margin:6px 0 0}
+.mqr-code{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#1E3A8A;margin:9px 0 0}
+.mqr-code span{display:block;margin-top:3px;font-family:'Courier New',monospace;font-size:14px;letter-spacing:1.5px;text-transform:none;color:#1d1d1d}
+.mqr-dl{display:inline-block;margin-top:10px;padding:8px 20px;border:1.5px solid rgba(30,58,138,.25);border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1E3A8A;text-decoration:none}
+.mqr-nav{position:absolute;top:40%;transform:translateY(-50%);z-index:2;width:32px;height:32px;border-radius:50%;border:1px solid rgba(30,58,138,.25);background:#fff;color:#1E3A8A;font-size:18px;line-height:1;cursor:pointer}
+.mqr-nav--prev{left:-6px}.mqr-nav--next{right:-6px}
+.mqr-nav:disabled{opacity:0;pointer-events:none}
+.mqr-foot{margin-top:12px}
+.mqr-dots{display:flex;justify-content:center;gap:7px}
+.mqr-dots button{width:7px;height:7px;padding:0;border:0;border-radius:4px;background:rgba(30,58,138,.25);cursor:pointer;transition:width .3s,background .3s}
+.mqr-dots button.is-active{width:20px;background:#1E3A8A}
+.mqr-count{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-soft);margin:9px 0 0}
+.mqr-carousel.is-single .mqr-nav,.mqr-foot.is-single{display:none}
+.mqr-carousel.is-single .mqr-card{flex-basis:84%;transform:none;opacity:1}
+
+/* Nombres asignados: una tarjeta por persona */
+.rsvp-personas{display:grid;gap:12px;max-width:340px;margin:0 auto 6px}
+.rsvp-persona{padding:16px 14px 14px;border:1.5px solid var(--hair);border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s}
+.rsvp-persona.falta{border-color:#A3311F;box-shadow:0 0 0 3px rgba(163,49,31,.12)}
+.rsvp-persona-nombre{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.25;color:var(--sapphire);margin:0 0 12px;overflow-wrap:anywhere}
+.rsvp-persona .rsvp-toggle{margin:0;max-width:none}
+.rsvp-persona .rsvp-toggle-btn:disabled{opacity:.55;cursor:not-allowed}
+.cel-msg{max-width:340px;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
@@ -802,20 +842,8 @@ button{font-family:inherit;}
       <div class="rsvp-pases"><span>Pases</span><b id="rsvp-pases-num">1</b></div>
     </div>
     <div id="rsvp-bandeja">
-      <div class="rsvp-toggle">
-        <button class="rsvp-toggle-btn" id="btnYes" type="button" aria-pressed="false">Asistiré</button>
-        <button class="rsvp-toggle-btn" id="btnNo" type="button" aria-pressed="false">No podré asistir</button>
-      </div>
-      <div class="rsvp-contador-wrap" id="rsvp-contador-wrap">
-        <p class="rsvp-contador-nota" id="rsvp-contador-nota"></p>
-        <div class="rsvp-contador">
-          <button class="rsvp-contador-btn" id="rsvp-menos" type="button" aria-label="Quitar un pase">&minus;</button>
-          <span class="rsvp-contador-valor" id="rsvp-contador-valor" aria-live="polite">1</span>
-          <button class="rsvp-contador-btn" id="rsvp-mas" type="button" aria-label="Agregar un pase">+</button>
-        </div>
-        <p class="rsvp-contador-pie" id="rsvp-contador-pie"></p>
-      </div>
-      <div class="rsvp-fields" id="rsvp-fields"></div>
+      <div class="rsvp-personas" id="rsvp-personas"></div>
+      <div class="cel-msg" id="celMsgWrap"><label for="celMensaje">Mensaje para Ashley <small>(opcional)</small></label><textarea id="celMensaje" maxlength="1000" placeholder="Escríbele unas palabras a la quinceañera…"></textarea></div>
       <button class="rsvp-btn" id="rsvp-confirm-btn" type="button"><span id="rsvp-btn-text">Confirmar asistencia</span></button>
     </div>
     <div class="rsvp-gracias" id="rsvp-gracias" style="display:none">
@@ -824,6 +852,16 @@ button{font-family:inherit;}
       <p class="rsvp-gracias-sub" id="rsvp-gracias-sub"></p>
       <button class="rsvp-editar-btn" id="rsvp-editar-btn" type="button">Modificar mi respuesta</button>
     </div>
+    <div class="mqr" id="mqrSec" style="display:none">
+        <p class="mqr-title">Tus códigos de acceso</p>
+        <p class="mqr-hint" id="mqrHint"></p>
+        <div class="mqr-carousel" id="mqrCarousel">
+          <button class="mqr-nav mqr-nav--prev" id="mqrPrev" type="button" aria-label="Anterior">&lsaquo;</button>
+          <div class="mqr-track" id="mqrTrack"></div>
+          <button class="mqr-nav mqr-nav--next" id="mqrNext" type="button" aria-label="Siguiente">&rsaquo;</button>
+        </div>
+        <div class="mqr-foot" id="mqrFoot"><div class="mqr-dots" id="mqrDots"></div><p class="mqr-count" id="mqrCount"></p></div>
+      </div>
     <p id="rsvp-feedback" role="status"></p>
   </div>
 </section>
@@ -850,6 +888,70 @@ button{font-family:inherit;}
   <span class="vinyl"><span class="vinyl-label"><span class="vinyl-hole"></span></span></span>
 </button>
 
+<script>
+/* ── Celestial: códigos QR de acceso (el panel los entrega cuando se generan) ── */
+window.CelQR=(function(){
+  var LIB='https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js';
+  var sec=document.getElementById('mqrSec'),track=document.getElementById('mqrTrack'),dots=document.getElementById('mqrDots');
+  if(!sec)return{pintar:function(){},ocultar:function(){}};
+  var cards=[],idx=0,gen=0;
+  function lib(cb){
+    if(window.QRCode)return cb();
+    var sc=document.getElementById('qrcode-lib');
+    if(!sc){sc=document.createElement('script');sc.id='qrcode-lib';sc.src=LIB;document.head.appendChild(sc);}
+    sc.addEventListener('load',function(){if(window.QRCode)cb();});
+  }
+  function irA(i,suave){var c=cards[i];if(!c)return;track.scrollTo({left:c.offsetLeft-(track.clientWidth-c.clientWidth)/2,behavior:suave===false?'auto':'smooth'});}
+  function marcar(){
+    if(!cards.length)return;
+    var centro=track.scrollLeft+track.clientWidth/2,mejor=0,dist=Infinity;
+    cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft+c.clientWidth/2-centro);if(d<dist){dist=d;mejor=i;}});
+    idx=mejor;
+    cards.forEach(function(c,i){c.classList.toggle('is-active',i===mejor);});
+    Array.prototype.forEach.call(dots.children,function(d,k){d.classList.toggle('is-active',k===mejor);});
+    document.getElementById('mqrCount').textContent='Pase '+(mejor+1)+' de '+cards.length;
+    document.getElementById('mqrPrev').disabled=mejor===0;
+    document.getElementById('mqrNext').disabled=mejor===cards.length-1;
+  }
+  var raf=0;
+  track.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;marcar();});},{passive:true});
+  document.getElementById('mqrPrev').addEventListener('click',function(){irA(Math.max(0,idx-1));});
+  document.getElementById('mqrNext').addEventListener('click',function(){irA(Math.min(cards.length-1,idx+1));});
+  function ocultar(){gen++;sec.style.display='none';}
+  function pintar(qrs,pendientes){
+    var g=++gen,hint=document.getElementById('mqrHint'),car=document.getElementById('mqrCarousel'),foot=document.getElementById('mqrFoot');
+    track.innerHTML='';dots.innerHTML='';cards=[];
+    if(!qrs||!qrs.length){
+      if(!pendientes){sec.style.display='none';return;}
+      hint.textContent='Tus códigos de acceso aparecerán aquí cuando se acerque el evento. Vuelve a abrir tu invitación unos días antes.';
+      car.style.display='none';foot.style.display='none';sec.style.display='block';return;
+    }
+    hint.textContent=qrs.length===1?'Presenta este código en la entrada.':'Presenta un código por persona en la entrada.';
+    car.style.display='';foot.style.display='';sec.style.display='block';
+    var single=qrs.length<2;car.classList.toggle('is-single',single);foot.classList.toggle('is-single',single);
+    lib(function(){
+      if(g!==gen)return;
+      track.innerHTML='';dots.innerHTML='';cards=[];
+      qrs.forEach(function(q,i){
+        var card=document.createElement('div');card.className='mqr-card';
+        var img=document.createElement('img');img.className='mqr-img';img.alt='Código QR de '+String(q.nombre_persona||'').split(' — ')[0];img.width=150;img.height=150;card.appendChild(img);
+        var nm=document.createElement('p');nm.className='mqr-name';nm.textContent=String(q.nombre_persona||'').split(' — ')[0];card.appendChild(nm);
+        if(q.mesa){var me=document.createElement('p');me.className='mqr-mesa';me.textContent='Mesa '+q.mesa;card.appendChild(me);}
+        var cod=document.createElement('p');cod.className='mqr-code';cod.textContent='Código de respaldo';
+        var sp=document.createElement('span');sp.textContent=q.codigo;cod.appendChild(sp);card.appendChild(cod);
+        var dl=document.createElement('a');dl.className='mqr-dl';dl.textContent='Descargar';dl.download='Pase XV Ashley - '+String(q.nombre_persona||'').split(' — ')[0]+'.png';card.appendChild(dl);
+        window.QRCode.toDataURL(q.codigo,{width:480,margin:2,errorCorrectionLevel:'M',color:{dark:'#1E3A8A',light:'#FFFFFF'}},function(err,url){if(err)return;img.src=url;dl.href=url;});
+        card.addEventListener('click',function(e){if(i!==idx&&e.target!==dl)irA(i);});
+        track.appendChild(card);cards.push(card);
+        var dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label',(i+1)+'');
+        dot.addEventListener('click',function(){irA(i);});dots.appendChild(dot);
+      });
+      idx=0;requestAnimationFrame(function(){irA(0,false);marcar();});
+    });
+  }
+  return{pintar:pintar,ocultar:ocultar};
+})();
+</script>
 <script>
 window.scrollTo(0,0);
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -1288,234 +1390,179 @@ function confetti(){
   window.initGaleria = initGaleria;
 })();
 
-/* ═════ RSVP · Panel de Invitados (X pases, sin menores) ═════ */
+/* ═════ RSVP · Panel Celestial / QR (nombres asignados: una tarjeta por persona) ═════ */
 (function(){
   var RM = (typeof REDUCED !== 'undefined') ? REDUCED : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function initRSVP(){
     if (initRSVP.done) return; initRSVP.done = true;
-    var PANEL_API = 'https://panel-invitados.vercel.app/api/confirmar';
-    var RSVP_URL = 'https://xv-ashley-rocio-vivas-leon.vercel.app';
-    var DEADLINE = new Date('2026-12-05T23:59:59-06:00');
-    var frozen = Date.now() > DEADLINE.getTime();
+    var API = 'https://panel-invitados-qr.vercel.app/api/confirmar';
+    var URL_EVENTO = 'https://xv-ashley-rocio-vivas-leon.vercel.app';
+    /* La fecha límite la manda el panel (se amplía desde ahí). Este respaldo solo
+       se usa si el panel no responde: nunca se congela al cargar. */
+    var RESPALDO = new Date('2026-12-05T23:59:59-06:00').getTime();
     var ERR = '#A3311F';
-    var $ = function(id){ return document.getElementById(id); };
-    var head = $('rsvp-head'), nameEl = $('rsvp-guest'), pasesNumEl = $('rsvp-pases-num'),
-        fieldsEl = $('rsvp-fields'), bandejaEl = $('rsvp-bandeja'), graciasEl = $('rsvp-gracias'),
-        gTitleEl = $('rsvp-gracias-title'), gSubEl = $('rsvp-gracias-sub'), editarBtn = $('rsvp-editar-btn'),
-        btnYes = $('btnYes'), btnNo = $('btnNo'), btnConf = $('rsvp-confirm-btn'), btnText = $('rsvp-btn-text'),
-        feedEl = $('rsvp-feedback'), contWrap = $('rsvp-contador-wrap'), contNota = $('rsvp-contador-nota'),
-        contValor = $('rsvp-contador-valor'), contPie = $('rsvp-contador-pie'),
-        btnMenos = $('rsvp-menos'), btnMas = $('rsvp-mas');
-    if (!bandejaEl || !btnConf) return;
 
+    /* ?i= token base64url "nombre|pases|menores"; también ?para= */
     function decodeInvite(tok){
       try {
         var b64 = tok.replace(/-/g, '+').replace(/_/g, '/');
         while (b64.length % 4) b64 += '=';
         var bin = atob(b64), bytes = new Uint8Array(bin.length);
         for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        var p = new TextDecoder().decode(bytes).split('|');
-        return { para: (p[0] || '').trim(), pases: parseInt(p[1], 10) || 1 };
-      } catch (e) { return null; }
+        return (new TextDecoder().decode(bytes).split('|')[0] || '').trim();
+      } catch (e) { return ''; }
     }
+    function clave(x){ return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
     var qp = new URLSearchParams(location.search), hp = new URLSearchParams(location.hash.replace(/^#/, ''));
-    var urlPara = '', rawP = 1, token = qp.get('i') || hp.get('i');
-    if (token){ var dec = decodeInvite(token); if (dec && dec.para){ urlPara = dec.para; rawP = dec.pases; } }
-    if (!urlPara){ urlPara = (qp.get('para') || hp.get('para') || '').trim(); rawP = parseInt(qp.get('pases') || hp.get('pases'), 10); }
-    var pasesAsignados = (isNaN(rawP) || rawP < 1 || rawP > 20) ? 1 : rawP;
-    var rsvpChoice = null, savedNames = [], pasesAUsar = 1;
+    var tok = qp.get('i') || hp.get('i');
+    var para = tok ? decodeInvite(tok) : '';
+    if (!para) para = (qp.get('para') || hp.get('para') || '').trim();
 
-    function say(msg, color){
-      if (!msg){ feedEl.style.display = 'none'; feedEl.textContent = ''; return; }
-      feedEl.style.display = 'block';
-      feedEl.style.color = color || 'var(--sapphire)';
-      feedEl.textContent = msg;
-    }
-    function paintHeader(){
-      pasesNumEl.textContent = pasesAsignados;
-      if (urlPara){ head.style.display = 'block'; nameEl.textContent = urlPara; }
-    }
-    paintHeader();
+    var frozen = false, listo = false, anulada = false, enviando = false;
+    var asignados = [], choices = [];
+    function $(id){ return document.getElementById(id); }
+    var head = $('rsvp-head'), guestEl = $('rsvp-guest'), pasesNum = $('rsvp-pases-num');
+    var personas = $('rsvp-personas'), bandeja = $('rsvp-bandeja'), gracias = $('rsvp-gracias');
+    var gTitle = $('rsvp-gracias-title'), gSub = $('rsvp-gracias-sub'), editarBtn = $('rsvp-editar-btn');
+    var btnConf = $('rsvp-confirm-btn'), btnText = $('rsvp-btn-text'), feedEl = $('rsvp-feedback'), msgEl = $('celMensaje');
+    if (!btnConf || !personas) return;
 
-    function renderFields(){
-      fieldsEl.innerHTML = '';
-      for (var i = 0; i < pasesAUsar; i++){
-        var inp = document.createElement('input');
-        inp.type = 'text'; inp.className = 'rsvp-input';
-        inp.placeholder = pasesAUsar === 1 ? 'Tu nombre completo' : 'Nombre completo del invitado ' + (i + 1);
-        inp.autocomplete = 'off'; inp.maxLength = 60; inp.disabled = frozen; inp.value = savedNames[i] || '';
-        inp.setAttribute('aria-label', inp.placeholder);
-        (function(idx){
-          inp.addEventListener('input', function(){ savedNames[idx] = this.value; this.classList.remove('rsvp-input-falta'); });
-        })(i);
-        fieldsEl.appendChild(inp);
-      }
+    function cerrado(){ return frozen || !listo || anulada; }
+    function say(msg, color){ feedEl.textContent = msg || ''; feedEl.style.color = msg ? (color || 'var(--ink)') : ''; feedEl.style.display = msg ? 'block' : 'none'; }
+    function fijarFecha(iso, desdePanel){
+      var lim = desdePanel ? (iso ? new Date(iso).getTime() : null) : RESPALDO;
+      if (lim !== null && isNaN(lim)) lim = RESPALDO;
+      frozen = lim !== null && Date.now() > lim;
+      listo = true;
     }
-    function pintaContador(){
-      var ver = rsvpChoice === 'yes' && pasesAsignados > 1;
-      contWrap.style.display = ver ? 'block' : 'none';
-      if (!ver) return;
-      contValor.textContent = pasesAUsar;
-      contNota.textContent = 'Tienes ' + pasesAsignados + ' pases reservados. Aumenta el número de pases que vayas a ocupar.';
-      contPie.textContent = pasesAUsar >= pasesAsignados ? 'Usarás todos tus pases' : pasesAUsar + ' de ' + pasesAsignados + ' pases';
-      btnMenos.disabled = frozen || pasesAUsar <= 1;
-      btnMas.disabled = frozen || pasesAUsar >= pasesAsignados;
+    function pintarEstado(){
+      var off = cerrado();
+      btnConf.disabled = off || enviando || !asignados.length;
+      editarBtn.disabled = frozen;
+      if (msgEl) msgEl.disabled = off;
+      personas.querySelectorAll('button').forEach(function(b){ b.disabled = off; });
+      if (frozen) btnText.textContent = 'Fecha límite alcanzada';
     }
-    function setPases(n){
-      if (frozen) return;
-      var v = Math.max(1, Math.min(pasesAsignados, n));
-      if (v === pasesAUsar) return;
-      pasesAUsar = v; pintaContador(); renderFields(); say('');
-    }
-    btnMenos.addEventListener('click', function(){ setPases(pasesAUsar - 1); });
-    btnMas.addEventListener('click', function(){ setPases(pasesAUsar + 1); });
-
-    function selectRsvp(choice){
-      rsvpChoice = choice;
-      btnYes.classList.toggle('sel-yes', choice === 'yes');
-      btnNo.classList.toggle('sel-no', choice === 'no');
-      btnYes.setAttribute('aria-pressed', choice === 'yes' ? 'true' : 'false');
-      btnNo.setAttribute('aria-pressed', choice === 'no' ? 'true' : 'false');
-      if (choice === 'yes'){ renderFields(); fieldsEl.style.display = 'flex'; }
-      else { fieldsEl.style.display = 'none'; fieldsEl.innerHTML = ''; }
-      btnText.textContent = choice === 'no' ? 'Enviar respuesta' : (btnText.dataset.update ? 'Actualizar respuesta' : 'Confirmar asistencia');
-      pintaContador();
-    }
-    btnYes.addEventListener('click', function(){ if (!frozen){ selectRsvp('yes'); say(''); } });
-    btnNo.addEventListener('click', function(){ if (!frozen){ selectRsvp('no'); say(''); } });
-
-    function mostrarGracias(estado, nombres){
-      var lista = (nombres || []).filter(function(n){ return n && String(n).trim(); });
-      if (estado === 'confirmado'){
-        gTitleEl.textContent = '¡Gracias por confirmar!';
-        gSubEl.textContent = lista.length === 1 ? 'Te espero con mucha ilusión, ' + lista[0] + '.'
-          : 'Confirmaste ' + lista.length + ' lugares: ' + lista.join(', ') + '.';
-      } else {
-        gTitleEl.textContent = 'Gracias por avisarme';
-        gSubEl.textContent = 'Lamento que no puedas acompañarme. Te voy a extrañar.';
-      }
-      bandejaEl.style.display = 'none'; graciasEl.style.display = '';
-      editarBtn.disabled = frozen; say('');
-    }
-    editarBtn.addEventListener('click', function(){
-      if (frozen) return;
-      graciasEl.style.display = 'none'; bandejaEl.style.display = ''; say('');
-    });
-
-    function applyFreeze(){
-      if (!frozen) return;
-      btnYes.disabled = btnNo.disabled = btnConf.disabled = editarBtn.disabled = btnMenos.disabled = btnMas.disabled = true;
-      fieldsEl.querySelectorAll('.rsvp-input').forEach(function(i){ i.disabled = true; });
-      btnText.textContent = 'Fecha límite alcanzada';
-      say('La fecha para confirmar asistencia ha pasado.');
+    function pintarPersonas(){
+      personas.innerHTML = '';
+      asignados.forEach(function(nm, i){
+        var card = document.createElement('div'); card.className = 'rsvp-persona';
+        var p = document.createElement('p'); p.className = 'rsvp-persona-nombre'; p.textContent = nm;
+        var t = document.createElement('div'); t.className = 'rsvp-toggle';
+        [['si', 'Asistirá'], ['no', 'No asistirá']].forEach(function(o){
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'rsvp-toggle-btn'; b.textContent = o[1];
+          var on = choices[i] === o[0];
+          if (on) b.classList.add(o[0] === 'si' ? 'sel-yes' : 'sel-no');
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.addEventListener('click', function(){ if (cerrado()) return; choices[i] = o[0]; say(''); pintarPersonas(); });
+          t.appendChild(b);
+        });
+        card.appendChild(p); card.appendChild(t); personas.appendChild(card);
+      });
+      pintarEstado();
     }
 
     function confetti(){
-      if (RM || !window.gsap) return;
-      var cols = ['#CBF0FF', '#74A7FF', '#4A7BB7', '#1E3A8A', '#C0C0C0', '#FFFFFF'];
-      for (var i = 0; i < 46; i++){
-        var c = document.createElement('i');
-        c.className = 'rsvp-confetti';
-        c.style.left = Math.random() * 100 + 'vw';
-        c.style.background = cols[i % cols.length];
+      if (RM) return;
+      var cols = ['#1E3A8A','#74A7FF','#C0C0C0','#CBF0FF','#EEF3FF','#4A7BB7'];
+      for (var i = 0; i < 60; i++){
+        var c = document.createElement('i'); c.className = 'rsvp-confetti';
+        c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % cols.length];
         document.body.appendChild(c);
-        (function(c){
-          gsap.to(c, { y: window.innerHeight + 40, x: (Math.random() - .5) * 160, rotation: Math.random() * 720,
-            duration: 2.2 + Math.random() * 1.6, ease: 'power1.in', delay: Math.random() * .25,
-            onComplete: function(){ if (c.parentNode) c.parentNode.removeChild(c); } });
-        })(c);
+        c.animate([{ transform: 'translateY(0) rotate(0)', opacity: 1 }, { transform: 'translateY(' + (innerHeight + 40) + 'px) translateX(' + (Math.random() * 120 - 60) + 'px) rotate(' + (Math.random() * 720) + 'deg)', opacity: .8 }],
+          { duration: 2200 + Math.random() * 1600, delay: Math.random() * 400, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = (function(el){ return function(){ el.remove(); }; })(c);
       }
     }
 
-    if (urlPara){
-      btnYes.disabled = btnNo.disabled = true;
-      fetch(PANEL_API + '?nombre=' + encodeURIComponent(urlPara) + '&url_boda=' + encodeURIComponent(RSVP_URL))
-        .then(function(r){ return r.json(); })
-        .then(function(resp){
-          var d = resp && resp.invitado;
-          if (resp && resp.ok && !d){
-            btnConf.disabled = true;
-            say('No encontramos tu invitación. Pide que te envíen tu enlace de nuevo.', ERR);
-            applyFreeze(); return;
-          }
-          if (d && typeof d.pases === 'number' && d.pases > 0 && d.pases <= 20) pasesAsignados = d.pases;
-          paintHeader();
-          if (!frozen){ btnYes.disabled = btnNo.disabled = false; }
-          if (d && (d.estado === 'confirmado' || d.estado === 'declino')){
-            if (d.nombres_confirmados && d.nombres_confirmados.length) savedNames = d.nombres_confirmados.slice();
-            pasesAUsar = Math.min(pasesAsignados, Math.max(1, savedNames.length));
-            btnText.dataset.update = '1';
-            selectRsvp(d.estado === 'confirmado' ? 'yes' : 'no');
-            btnText.textContent = 'Actualizar respuesta';
-            mostrarGracias(d.estado, d.nombres_confirmados || []);
-          }
-          applyFreeze();
-        })
-        .catch(function(){ if (!frozen){ btnYes.disabled = btnNo.disabled = false; } applyFreeze(); });
-    } else {
-      btnConf.disabled = true; btnYes.disabled = btnNo.disabled = true;
-      say('Para confirmar necesitas abrir el enlace personalizado que te enviamos. Ese enlace lleva tu nombre y tus pases.');
-      applyFreeze();
+    function mostrarGracias(estado, nombres){
+      if (estado === 'confirmado'){
+        gTitle.textContent = '¡Gracias por confirmar!';
+        gSub.textContent = nombres.length === 1 ? 'Te espero, ' + nombres[0] + '.' : 'Confirmamos ' + nombres.length + ' lugares: ' + nombres.join(', ') + '.';
+      } else {
+        gTitle.textContent = 'Gracias por avisarme';
+        gSub.textContent = 'Lamento que no puedan acompañarme. Los voy a extrañar.';
+      }
+      bandeja.style.display = 'none'; gracias.style.display = '';
+      editarBtn.disabled = frozen; say('');
     }
+    function pintaQrs(estado, qrs, pend){ if (estado === 'confirmado') CelQR.pintar(qrs || [], pend); else CelQR.ocultar(); }
+    editarBtn.addEventListener('click', function(){
+      if (cerrado()) return;
+      CelQR.ocultar(); gracias.style.display = 'none'; bandeja.style.display = ''; say(''); pintarPersonas();
+    });
+    function anular(msg){ anulada = true; pintarEstado(); say(msg, ERR); }
+
+    pintarEstado();
+    if (!para){
+      listo = true;
+      anular('Abre el enlace personalizado que te enviamos para confirmar tu asistencia.');
+      return;
+    }
+    guestEl.textContent = para; head.style.display = '';
+    fetch(API + '?nombre=' + encodeURIComponent(para) + '&url_boda=' + encodeURIComponent(URL_EVENTO))
+      .then(function(r){ return r.json(); })
+      .then(function(resp){
+        var boda = resp && resp.boda;
+        fijarFecha(boda ? boda.fecha_limite_rsvp : null, !!boda);
+        var inv = resp && resp.invitado;
+        /* Si el panel no la conoce (o la borraron) no se deja confirmar */
+        if (!inv){ head.style.display = 'none'; anular('No encontramos tu invitación. Pide a la familia de la quinceañera que te envíe tu enlace de nuevo.'); return; }
+        asignados = (Array.isArray(inv.nombres_asignados) ? inv.nombres_asignados : [])
+          .map(function(n){ return String(n == null ? '' : n).trim(); }).filter(Boolean);
+        if (!asignados.length){ anular('Tu invitación aún no tiene lugares asignados. Contacta a la familia de la quinceañera.'); return; }
+        para = inv.nombre || para;
+        guestEl.textContent = para; pasesNum.textContent = asignados.length;
+        if (inv.mensaje && msgEl) msgEl.value = inv.mensaje;
+        choices = asignados.map(function(){ return ''; });
+        var respondio = inv.estado === 'confirmado' || inv.estado === 'declino', si = [];
+        if (respondio){
+          var conf = (inv.nombres_confirmados || []).map(clave);
+          asignados.forEach(function(nm, i){
+            if (inv.estado === 'confirmado' && conf.indexOf(clave(nm)) >= 0){ choices[i] = 'si'; si.push(nm); }
+            else choices[i] = 'no';
+          });
+          btnText.textContent = 'Actualizar respuesta';
+        }
+        pintarPersonas();
+        if (respondio){
+          mostrarGracias(inv.estado, si);
+          var qrs = resp.qrs || [];
+          pintaQrs(inv.estado, qrs, inv.estado === 'confirmado' && !qrs.length && !(boda && boda.qrs_generados_en));
+        }
+        pintarEstado();
+        if (frozen) say('La fecha para confirmar asistencia ha pasado.');
+      })
+      .catch(function(){ fijarFecha(null, false); pintarEstado(); say('No pudimos cargar tu invitación. Recarga la página.', ERR); });
 
     btnConf.addEventListener('click', function(){
-      if (frozen || btnConf.disabled) return;
-      if (!rsvpChoice){ say('Por favor selecciona si asistirás o no.', ERR); return; }
-      var nombres = [];
-      if (rsvpChoice === 'yes'){
-        var inputs = fieldsEl.querySelectorAll('.rsvp-input');
-        for (var i = 0; i < inputs.length; i++){ var v = inputs[i].value.replace(/\s+/g, ' ').trim(); if (v) nombres.push(v); }
-        if (!nombres.length){ say('Por favor escribe al menos un nombre.', ERR); if (inputs[0]){ inputs[0].classList.add('rsvp-input-falta'); inputs[0].focus(); } return; }
-        var doble = null;
-        for (var k = 0; k < inputs.length; k++){
-          var malo = /[&\/+,]|\s(y|and)\s/i.test(inputs[k].value.trim());
-          inputs[k].classList.toggle('rsvp-input-falta', malo);
-          if (malo && !doble) doble = inputs[k];
-        }
-        if (doble){ say('Escribe un solo nombre en cada campo. Si vienen más personas, sube el contador y escribe cada nombre en su propio campo.', ERR); doble.focus(); return; }
-        if (nombres.length < pasesAUsar){
-          var faltan = pasesAUsar - nombres.length, primero = null;
-          for (var j = 0; j < inputs.length; j++){
-            if (!inputs[j].value.trim()){ inputs[j].classList.add('rsvp-input-falta'); if (!primero) primero = inputs[j]; }
+      if (cerrado() || enviando || !asignados.length) return;
+      var faltan = 0;
+      personas.querySelectorAll('.rsvp-persona').forEach(function(c, i){ var f = !choices[i]; c.classList.toggle('falta', f); if (f) faltan++; });
+      if (faltan){ say('Por favor responde por cada invitado (' + faltan + ' pendiente' + (faltan === 1 ? '' : 's') + ').', ERR); return; }
+      var si = asignados.filter(function(_, i){ return choices[i] === 'si'; });
+      var estado = si.length ? 'confirmado' : 'declino';
+      enviando = true; pintarEstado(); btnText.textContent = 'Enviando…'; say('');
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre: para, url_boda: URL_EVENTO, estado: estado, pases_confirmados: si.length,
+          nombres_confirmados: si, mensaje: msgEl ? msgEl.value.trim() : '' }) })
+        .then(function(r){ return r.json().catch(function(){ return null; }).then(function(d){ return { ok: r.ok, d: d }; }); })
+        .then(function(res){
+          enviando = false;
+          if (res.ok && res.d && res.d.ok){
+            btnText.textContent = 'Actualizar respuesta'; pintarEstado();
+            mostrarGracias(estado, si);
+            pintaQrs(estado, res.d.qrs || [], !!res.d.qrs_pendientes);
+            if (estado === 'confirmado') confetti();
+            return;
           }
-          say('Elegiste ' + pasesAUsar + ' pases pero escribiste ' + nombres.length + ' nombre' + (nombres.length === 1 ? '' : 's') +
-              '. Escribe ' + (faltan === 1 ? 'el nombre que falta' : 'los ' + faltan + ' nombres que faltan') +
-              ' o baja el contador a los pases que vas a utilizar.', ERR);
-          if (primero) primero.focus();
-          return;
-        }
-      }
-      var estadoFinal = rsvpChoice === 'yes' ? 'confirmado' : 'declino';
-      btnText.textContent = 'Enviando…'; btnConf.disabled = true; say('');
-      fetch(PANEL_API, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nombre: urlPara, url_boda: RSVP_URL, estado: estadoFinal,
-          pases_confirmados: estadoFinal === 'confirmado' ? nombres.length : 0,
-          nombres_confirmados: estadoFinal === 'confirmado' ? nombres : []
+          btnText.textContent = 'Confirmar asistencia';
+          var err = res.d && res.d.error;
+          if (err === 'rsvp_cerrado'){ frozen = true; pintarEstado(); say('La fecha para confirmar asistencia ha pasado.'); return; }
+          pintarEstado();
+          say(err === 'invitacion_no_disponible' ? 'No encontramos tu invitación. Pide a la familia de la quinceañera que te envíe tu enlace de nuevo.'
+            : 'Hubo un problema al enviar. Inténtalo de nuevo.', ERR);
         })
-      })
-      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }).catch(function(){ return { ok: r.ok, d: null }; }); })
-      .then(function(res){
-        btnConf.disabled = false;
-        if (res.ok && res.d && res.d.ok){
-          btnText.dataset.update = '1';
-          btnText.textContent = 'Actualizar respuesta';
-          mostrarGracias(estadoFinal, nombres);
-          if (estadoFinal === 'confirmado') confetti();
-          return;
-        }
-        btnText.textContent = btnText.dataset.update ? 'Actualizar respuesta' : 'Confirmar asistencia';
-        var err = res.d && res.d.error;
-        say(err === 'no_match' ? 'No pudimos identificar tu invitación. Abre el enlace personalizado que te enviamos; ese es el único que registra tu confirmación.'
-          : err === 'invitacion_borrada' ? 'Esta invitación ya no está activa. Pide que te envíen un enlace nuevo.'
-          : 'Hubo un problema al enviar. Inténtalo de nuevo.', ERR);
-      })
-      .catch(function(){
-        btnConf.disabled = false;
-        btnText.textContent = btnText.dataset.update ? 'Actualizar respuesta' : 'Confirmar asistencia';
-        say('Sin conexión. Verifica tu internet e inténtalo de nuevo.', ERR);
-      });
+        .catch(function(){ enviando = false; btnText.textContent = 'Confirmar asistencia'; pintarEstado(); say('Sin conexión. Verifica tu internet e inténtalo de nuevo.', ERR); });
     });
   }
   window.initRSVP = initRSVP;
@@ -1557,6 +1604,85 @@ window.initSesion = function(){
     setTimeout(function(){ var b=A(); if(!forced && b && b.paused) kick(b); forced=true; },150); }
   hook(A());
   ['pointerdown','touchend','click','keydown'].forEach(function(ev){ document.addEventListener(ev,onGesture,{capture:true,passive:true}); });
+})();
+</script>
+<script>window.ELY_LIMITE={"url": "https://xv-ashley-rocio-vivas-leon.vercel.app", "base": "2026-12-05", "tz": "America/Mexico_City", "viejas": [["5 de diciembre de 2026", "{d} de {mes} de {a}"]]};</script>
+<script>
+/* ELYSIUM FECHA LÍMITE v1 — todos los textos de la fecha límite siguen la fecha
+   del panel Celestial: si la amplían desde el panel, la invitación la muestra sola.
+   Config en window.ELY_LIMITE = { url, base:'YYYY-MM-DD', tz, viejas:[[texto, plantilla], ...] } */
+(function(){
+  var C = window.ELY_LIMITE; if (!C || !window.fetch) return;
+  var ES_M = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var ES_MC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var ES_D = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var EN_M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var EN_MC = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var EN_D = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function partes(t){
+    var o = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: C.tz || 'America/Mexico_City', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short' })
+      .formatToParts(new Date(t)).forEach(function(p){ o[p.type] = p.value; });
+    return { d: +o.day, m: +o.month - 1, a: +o.year, w: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday) };
+  }
+  function th(n){ var v = n % 100; return n + ((v > 10 && v < 14) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')); }
+  function fmt(tpl, p){
+    var k = { d: p.d, dd: (p.d < 10 ? '0' : '') + p.d, m1: p.m + 1, mm: (p.m < 9 ? '0' : '') + (p.m + 1), mes: ES_M[p.m], Mes: ES_M[p.m].charAt(0).toUpperCase() + ES_M[p.m].slice(1), mesc: ES_MC[p.m],
+              a: p.a, dia: ES_D[p.w], month: EN_M[p.m], mon: EN_MC[p.m], weekday: EN_D[p.w], th: th(p.d) };
+    return tpl.replace(/\{(\w+)\}/g, function(_, x){ return k[x] != null ? k[x] : _; });
+  }
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  var reglas = [];
+  function aplicar(txt){
+    if (!txt || txt.length < 4) return txt;
+    for (var i = 0; i < reglas.length; i++){
+      var r = reglas[i];
+      txt = txt.replace(r.re, function(_, pre, hit){
+        var out = r.nuevo;
+        if (hit === hit.toUpperCase() && hit !== hit.toLowerCase()) out = out.toUpperCase();
+        else if (hit.charAt(0) !== hit.charAt(0).toLowerCase()) out = out.charAt(0).toUpperCase() + out.slice(1);
+        return pre + out;
+      });
+    }
+    return txt;
+  }
+  var ATTR = /^(data-|title$|aria-label$|alt$|placeholder$|content$)/;
+  function enElemento(el){
+    for (var i = 0; i < el.attributes.length; i++){
+      var at = el.attributes[i];
+      if (ATTR.test(at.name)){ var x = aplicar(at.value); if (x !== at.value) el.setAttribute(at.name, x); }
+    }
+  }
+  function recorrer(root){
+    if (root.nodeType === 3){ var v = aplicar(root.nodeValue); if (v !== root.nodeValue) root.nodeValue = v; return; }
+    if (root.nodeType !== 1) return;
+    if (/^(SCRIPT|STYLE)$/.test(root.tagName)) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())){ var y = aplicar(n.nodeValue); if (y !== n.nodeValue) n.nodeValue = y; }
+    enElemento(root);
+    var els = root.querySelectorAll('*');
+    for (var j = 0; j < els.length; j++) enElemento(els[j]);
+  }
+  fetch('https://panel-invitados-qr.vercel.app/api/confirmar?solo_boda=1&url_boda=' + encodeURIComponent(C.url))
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var iso = j && j.boda && j.boda.fecha_limite_rsvp; if (!iso) return;
+      var p = partes(iso), b = C.base ? C.base.split('-') : null;
+      if (b && +b[0] === p.a && +b[1] === p.m + 1 && +b[2] === p.d) return;   // misma fecha: nada que cambiar
+      (C.viejas || []).forEach(function(v){
+        reglas.push({ re: new RegExp('(^|[^0-9A-Za-zÀ-ÿ])(' + esc(v[0]) + ')(?![0-9A-Za-zÀ-ÿ])', 'gi'), nuevo: fmt(v[1], p) });
+      });
+      recorrer(document.head); recorrer(document.body);
+      /* Textos que se pintan después (cambio de idioma, RSVP, etc.) */
+      new MutationObserver(function(ms){
+        ms.forEach(function(m){
+          if (m.type === 'characterData') recorrer(m.target);
+          else if (m.type === 'attributes') enElemento(m.target);
+          else m.addedNodes.forEach(recorrer);
+        });
+      }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-en', 'data-es', 'data-en-html', 'title', 'aria-label', 'placeholder'] });
+    })
+    .catch(function(){});
 })();
 </script>
 </body>
